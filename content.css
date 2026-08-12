@@ -1,0 +1,33 @@
+/* Injected once per page. Actual colors/sizes come from a dynamically
+   generated <style id="skh-dynamic-style"> tag in content.js, driven by
+   user settings. This file only holds structural / animation rules. */
+
+mark.skh-highlight {
+  all: unset;
+  display: inline;
+  cursor: pointer;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: background-color 120ms ease, box-shadow 120ms ease, transform 120ms ease;
+}
+
+mark.skh-highlight.skh-active {
+  transform: scale(1.02);
+}
+
+@keyframes skh-pop {
+  0%   { transform: scale(0.9); }
+  60%  { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+mark.skh-highlight.skh-animate {
+  animation: skh-pop 220ms ease;
+}
+
+/* Floating widget host */
+#skh-widget-host {
+  all: initial;
+  position: fixed;
+  z-index: 2147483647;
+}

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Smart Keyword Highlighter</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="app-header">
+      <div class="brand">
+        <span class="logo">🔎</span>
+        <span class="title">Smart Keyword Highlighter</span>
+      </div>
+      <label class="switch" title="Enable/disable extension everywhere">
+        <input type="checkbox" id="masterToggle" />
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <section class="stats-grid">
+      <div class="stat">
+        <span class="stat-value" id="statTotalKeywords">0</span>
+        <span class="stat-label">Keywords</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value" id="statEnabledKeywords">0</span>
+        <span class="stat-label">Enabled</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value" id="statTodayMatches">0</span>
+        <span class="stat-label">Today's matches</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value" id="statPageMatches">0</span>
+        <span class="stat-label">This page</span>
+      </div>
+    </section>
+
+    <section class="quick-actions">
+      <button class="btn" id="pauseTabBtn">⏸ Pause on this tab</button>
+      <button class="btn" id="openOptionsBtn">⚙ Settings</button>
+    </section>
+
+    <section class="keyword-manager">
+      <div class="kw-toolbar">
+        <input type="text" id="searchInput" placeholder="Search keywords…" />
+        <button class="btn btn-primary" id="addKeywordBtn">+ Add</button>
+      </div>
+
+      <div class="kw-form" id="kwForm" hidden>
+        <input type="text" id="kwText" placeholder="Keyword, phrase, or sentence…" />
+        <div class="kw-form-row">
+          <select id="kwCategory"></select>
+          <label class="checkbox"><input type="checkbox" id="kwCaseSensitive" /> Case sensitive</label>
+        </div>
+        <div class="kw-form-row">
+          <label class="checkbox"><input type="checkbox" id="kwWholeWord" /> Whole word only</label>
+          <label class="checkbox"><input type="checkbox" id="kwRegex" /> Regex</label>
+        </div>
+        <div class="kw-form-actions">
+          <button class="btn" id="kwCancelBtn">Cancel</button>
+          <button class="btn btn-primary" id="kwSaveBtn">Save</button>
+        </div>
+      </div>
+
+      <div class="kw-list" id="kwList"></div>
+
+      <div class="kw-io">
+        <label class="btn file-btn">
+          Import
+          <input type="file" id="importFile" accept=".txt,.csv,.json" hidden />
+        </label>
+        <button class="btn" id="exportBtn">Export</button>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <span id="domainNote"></span>
+    </footer>
+  </div>
+
+  <script src="../lib/storage.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

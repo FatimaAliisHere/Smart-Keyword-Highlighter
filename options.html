@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Smart Keyword Highlighter — Settings</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>🔎 Smart Keyword Highlighter — Settings</h1>
+    </header>
+
+    <nav class="tabs" id="tabs">
+      <button class="tab-btn active" data-tab="appearance">Appearance</button>
+      <button class="tab-btn" data-tab="behavior">Behavior</button>
+      <button class="tab-btn" data-tab="domains">Domain Filters</button>
+      <button class="tab-btn" data-tab="categories">Categories</button>
+      <button class="tab-btn" data-tab="history">History</button>
+      <button class="tab-btn" data-tab="backup">Backup &amp; Restore</button>
+    </nav>
+
+    <section class="tab-panel" id="tab-appearance">
+      <div class="card">
+        <h2>Highlight colours</h2>
+        <div class="row">
+          <label>Highlight background <input type="color" id="highlightColor" /></label>
+          <label>Text colour <input type="color" id="textColor" /></label>
+          <label>Active match colour <input type="color" id="activeColor" /></label>
+        </div>
+        <div class="row">
+          <label>Border radius (px) <input type="number" id="borderRadius" min="0" max="24" /></label>
+          <label>Padding (px) <input type="number" id="padding" min="0" max="12" /></label>
+          <label>Font size (px) <input type="number" id="fontSize" min="10" max="24" /></label>
+        </div>
+        <div class="row">
+          <label>Font weight
+            <select id="fontWeight">
+              <option value="400">Normal</option>
+              <option value="600">Semi-bold</option>
+              <option value="700">Bold</option>
+              <option value="800">Extra bold</option>
+            </select>
+          </label>
+          <label>Opacity <input type="range" id="opacity" min="0.3" max="1" step="0.05" /></label>
+          <label class="checkbox"><input type="checkbox" id="glow" /> Glow effect</label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Theme</h2>
+        <div class="row">
+          <label>App theme
+            <select id="theme">
+              <option value="system">Follow system</option>
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Floating match counter</h2>
+        <div class="row">
+          <label>Position
+            <select id="counterPosition">
+              <option value="bottom-right">Bottom right</option>
+              <option value="bottom-left">Bottom left</option>
+              <option value="top-right">Top right</option>
+              <option value="top-left">Top left</option>
+            </select>
+          </label>
+          <label class="checkbox"><input type="checkbox" id="counterPinned" /> Keep panel visible even with 0 matches</label>
+        </div>
+      </div>
+    </section>
+
+    <section class="tab-panel hidden" id="tab-behavior">
+      <div class="card">
+        <h2>Scanning behaviour</h2>
+        <div class="row">
+          <label class="checkbox"><input type="checkbox" id="autoScrollFirst" /> Auto-scroll to first match on load</label>
+          <label class="checkbox"><input type="checkbox" id="smoothScroll" /> Smooth scrolling when jumping</label>
+          <label class="checkbox"><input type="checkbox" id="animation" /> Animate new highlights</label>
+        </div>
+        <div class="row">
+          <label class="checkbox"><input type="checkbox" id="ignoreHiddenText" /> Skip hidden elements</label>
+          <label class="checkbox"><input type="checkbox" id="notifications" /> Desktop notifications for "Important" matches</label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Sync</h2>
+        <div class="row">
+          <label class="checkbox"><input type="checkbox" id="syncEnabled" /> Best-effort sync across signed-in Chrome devices</label>
+        </div>
+        <p class="hint">Uses chrome.storage.sync, which has strict size quotas. Very large keyword lists may not fully sync; your local copy on this device is always authoritative.</p>
+      </div>
+
+      <div class="card">
+        <h2>Excluded page sections</h2>
+        <p class="hint">CSS selectors (one per line) for areas that should never be scanned, e.g. <code>.comment-composer</code></p>
+        <textarea id="excludeSelectors" rows="4" placeholder=".no-highlight&#10;#chat-input"></textarea>
+      </div>
+    </section>
+
+    <section class="tab-panel hidden" id="tab-domains">
+      <div class="card">
+        <h2>Domain filtering</h2>
+        <div class="row">
+          <label>Mode
+            <select id="domainMode">
+              <option value="all">Highlight everywhere</option>
+              <option value="whitelist">Only on listed sites (whitelist)</option>
+              <option value="blacklist">Everywhere except listed sites (blacklist)</option>
+            </select>
+          </label>
+        </div>
+        <div class="row two-col">
+          <div>
+            <label>Whitelist domains (one per line)</label>
+            <textarea id="domainWhitelist" rows="6" placeholder="linkedin.com&#10;gmail.com&#10;indeed.com"></textarea>
+          </div>
+          <div>
+            <label>Blacklist domains (one per line)</label>
+            <textarea id="domainBlacklist" rows="6" placeholder="youtube.com&#10;netflix.com"></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tab-panel hidden" id="tab-categories">
+      <div class="card">
+        <h2>Keyword categories</h2>
+        <p class="hint">Assign colours per category (e.g. Jobs, Clients, Important) so matches are visually distinct.</p>
+        <div id="categoryList" class="category-list"></div>
+        <div class="row add-category-row">
+          <input type="text" id="newCategoryName" placeholder="New category name" />
+          <input type="color" id="newCategoryColor" value="#3b82f6" />
+          <button class="btn btn-primary" id="addCategoryBtn">Add category</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="tab-panel hidden" id="tab-history">
+      <div class="card">
+        <h2>Match history</h2>
+        <p class="hint">A rolling log of matches recorded across your browsing (most recent first).</p>
+        <div id="historyList" class="history-list"></div>
+      </div>
+    </section>
+
+    <section class="tab-panel hidden" id="tab-backup">
+      <div class="card">
+        <h2>Backup &amp; restore</h2>
+        <p class="hint">Export everything (keywords, settings, categories, stats, history) to a single JSON file, or restore from a previous export.</p>
+        <div class="row">
+          <button class="btn btn-primary" id="exportAllBtn">Export full backup</button>
+          <label class="btn file-btn">
+            Import backup
+            <input type="file" id="importAllFile" accept=".json" hidden />
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <button class="btn btn-primary" id="saveBtn">Save settings</button>
+      <span class="save-status" id="saveStatus"></span>
+    </footer>
+  </div>
+
+  <script src="../lib/storage.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
